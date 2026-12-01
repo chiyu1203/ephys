@@ -157,6 +157,7 @@ def get_preprocessed_recording(oe_folder,analysis_methods):
         this_experimenter = analysis_methods.get("experimenter")
         probe_type = analysis_methods.get("probe_type")
         plot_traces = analysis_methods.get("plot_traces")
+        #raw_rec = se.read_openephys(oe_folder,stream_id='0')
         raw_rec = se.read_openephys(oe_folder,block_index=0,stream_id='0')
         save_event_timing(oe_folder)
         fs = raw_rec.get_sampling_frequency()
@@ -210,7 +211,8 @@ def get_preprocessed_recording(oe_folder,analysis_methods):
                 stacked_probes = pi.read_probeinterface(probe_map_file_name)
                 probe_data = stacked_probes.probes[0]
             # added probe information but drop AUX channels here
-            raw_rec = raw_rec.set_probegroup(stacked_probes,group_mode='by_shank')
+            #raw_rec = raw_rec.set_probegroup(stacked_probes,group_mode='by_shank')
+            raw_rec.set_probegroup(stacked_probes,group_mode='by_shank')
         else:              
             manufacturer = "cambridgeneurotech"
             if probe_type == "H5":
@@ -229,7 +231,8 @@ def get_preprocessed_recording(oe_folder,analysis_methods):
             probe_data.wiring_to_device(connector_type)
             probe_map_file_name='XXX.json'
             # added probe information but drop AUX channels here
-            raw_rec = raw_rec.set_probe(probe_data,group_mode='by_shank')
+            #
+            raw_rec.set_probe(probe_data,group_mode='by_shank')
                     
         raw_rec.annotate(
             description=f"Dataset of {this_experimenter}"
@@ -649,7 +652,7 @@ if __name__ == "__main__":
     #thisDir = r"Y:\GN26010\260201\density\session1\2026-02-01_15-32-08"
     #thisDir = r"Y:\GN26011\260207\sweeping\session3\2026-02-07_18-23-41"
     #thisDir = r"Y:\GN26022\260314\sweeping\session1\2026-03-14_15-29-04"
-    #thisDir = r"Y:\GN26005\260117\looming\session1\2026-01-17_16-03-04"
+    thisDir = r"Y:\GN26081\260718\sweeping\session1\2026-07-18_13-24-25"
     #thisDir = r"Y:\GN26006\260118\looming\session1\2026-01-18_14-14-20"
     #thisDir = r"Y:\GN26065\260524\choices\session1\2026-05-24_12-01-27"#['CH49','CH29']['dead','noise']
     #thisDir = r"Y:\GN26065\260524\sweeping\session1\2026-05-24_13-05-45"#['CH49','CH29']['dead','noise']
